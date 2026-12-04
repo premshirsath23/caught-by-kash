@@ -7,3 +7,11 @@
 .work-card a.work-image::after{z-index:1;background:none}
 .work-card a.work-image:focus-visible::after{outline:3px solid currentColor;outline-offset:-4px}
 .work-card a.work-image .play-button{top:42%}
+
+.reel-trigger{position:absolute;inset:0;z-index:3;width:100%;height:100%;background:transparent;border:0;cursor:pointer}
+.reel-trigger:focus-visible{outline:3px solid #675190;outline-offset:-4px;border-radius:inherit}
+#reel-dialog{box-sizing:border-box;margin:auto;padding:0;border:0;border-radius:16px;width:min(440px,95vw);max-height:92dvh;background:white;color:#201a24}
+#reel-dialog::backdrop{background:rgba(12,8,17,.8)}
+.reel-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;font-weight:bold}
+.reel-bar button{background:transparent;border:0;cursor:pointer;font:inherit;font-size:26px;width:44px;height:44px}
+.reel-player iframe{display:block;width:100%;height:min(720px,calc(92dvh - 56px));border:0}

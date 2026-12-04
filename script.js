@@ -20,7 +20,7 @@ const SITE = {
 const PORTFOLIO = [
   { title: 'Cinematic Reel', category: 'REEL SHOOT', image: '', video: '', note: 'Add a featured reel' },
   { title: 'Creator Story', category: 'CREATOR CONTENT', image: '', video: '', note: 'Add a creator video' },
-  { title: 'Brand Visuals', category: 'PROMO · SHOOT + EDIT BY KALPESH', image: 'assets/brand-visuals.jpg', video: 'assets/brand-visuals.mp4', note: '' },
+  { title: 'Brand Visuals', category: 'BRAND FILM', image: '', video: '', note: 'Add a brand project' },
   { title: 'Behind The Scenes', category: 'BTS / SHOOT', image: '', video: '', note: 'Add behind-the-scenes' },
   { title: 'Event Highlights', category: 'EVENT VIDEO', image: '', video: '', note: 'Add event highlights' },
   { title: 'Edit Showcase', category: 'VIDEO EDITING', image: '', video: '', note: 'Add an editing showcase' }

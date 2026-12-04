@@ -18,7 +18,7 @@ const SITE = {
 
 // Add actual portfolio work here. image can be a file in assets/ or a public image URL.
 const PORTFOLIO = [
-  { title: 'Cinematic Reel', category: 'REEL SHOOT', image: 'assets/cinematic-reel.jpg', video: '', instagramEmbed: 'https://www.instagram.com/p/DZWxtkxqlq-/embed/', note: '' },
+  { title: 'Cinematic Reel', category: 'REEL SHOOT', image: 'assets/cinematic-reel.jpg', video: '', playerVideo: 'assets/cinematic-reel.mp4', note: '' },
   { title: 'Creator Story', category: 'CREATOR CONTENT', image: '', video: '', note: 'Add a creator video' },
   { title: 'Brand Visuals', category: 'BRAND FILM', image: '', video: '', note: 'Add a brand project' },
   { title: 'Behind The Scenes', category: 'BTS / SHOOT', image: '', video: '', note: 'Add behind-the-scenes' },
@@ -52,7 +52,11 @@ const STATS = [
 const reelDialog = document.querySelector('#reel-dialog');
 const reelPlayer = reelDialog.querySelector('.reel-player');
 reelDialog.querySelector('button').addEventListener('click', () => reelDialog.close());
-reelDialog.addEventListener('close', () => reelPlayer.replaceChildren());
+reelDialog.addEventListener('close', () => {
+  const video = reelPlayer.querySelector('video');
+  if (video) video.pause();
+  reelPlayer.replaceChildren();
+});
 reelDialog.addEventListener('click', event => {
   if (event.target === reelDialog) reelDialog.close();
 });
@@ -63,20 +67,22 @@ PORTFOLIO.forEach((item, index) => {
   const imageContent = item.image ? `<img src="${item.image}" alt="${item.title}" loading="lazy">` : `<div class="placeholder-label">${item.note}</div>`;
   const clickable = item.video ? `<a class="work-image" href="${item.video}" target="_blank" rel="noopener">${imageContent}<span class="play-button">▶</span></a>` : `<div class="work-image">${imageContent}<span class="play-button">▶</span></div>`;
   card.innerHTML = `${clickable}<div class="work-label"><div>${item.title}<br><small>${item.category}</small></div><span class="card-arrow">↗</span></div>`;
-  if (item.instagramEmbed) {
+  if (item.playerVideo) {
     const play = document.createElement('button');
     play.className = 'reel-trigger';
     play.type = 'button';
     play.setAttribute('aria-label', 'Play ' + item.title);
     play.setAttribute('aria-haspopup', 'dialog');
     play.addEventListener('click', () => {
-      const frame = document.createElement('iframe');
-      frame.title = item.title + ' on Instagram';
-      frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
-      frame.allowFullscreen = true;
-      frame.src = item.instagramEmbed;
-      reelPlayer.replaceChildren(frame);
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.poster = item.image;
+      video.src = item.playerVideo;
+      video.setAttribute('aria-label', item.title);
+      reelPlayer.replaceChildren(video);
       reelDialog.showModal();
+      video.play().catch(() => { /* Native controls remain available. */ });
     });
     card.appendChild(play);
   }

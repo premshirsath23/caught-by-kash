@@ -35,7 +35,7 @@ const SERVICES = [
 
 // Replace sample names/links. Keep empty fields as placeholders until confirmed.
 const COLLABORATORS = [
-  { name: 'Creator / Artist Name', role: 'Creator collaboration', instagram: '', video: '' },
+  { name: 'Vaishnavi & Chaitanya', role: 'Creator collaboration', photo: 'assets/vaishnavi-chaitanya.jpg', instagram: 'https://www.instagram.com/vaishnavi.chaitanyaaa/', video: '' },
   { name: 'Brand / Business Name', role: 'Brand project', instagram: '', video: '' },
   { name: 'Creator Name', role: 'Reel collaboration', instagram: '', video: '' },
   { name: 'Add a collaborator', role: 'Past project', instagram: '', video: '' }
@@ -100,8 +100,9 @@ const collabGrid = document.querySelector('#collab-grid');
 COLLABORATORS.forEach(item => {
   const card = document.createElement('article'); card.className = 'collab-card reveal';
   const initials = item.name.split(' ').filter(Boolean).slice(0,2).map(word => word[0]).join('').toUpperCase();
-  const link = item.instagram ? `<a href="${item.instagram}" target="_blank" rel="noopener" aria-label="Instagram profile">↗</a>` : (item.video ? `<a href="${item.video}" target="_blank" rel="noopener" aria-label="Collaboration video">↗</a>` : '<span class="card-arrow">+</span>');
-  card.innerHTML = `<span class="collab-avatar">${initials || '✳'}</span><div><b>${item.name}</b><small>${item.role}</small></div>${link}`;
+  const link = item.instagram ? `<a href="${item.instagram}" target="_blank" rel="noopener" aria-label="Open ${item.name} on Instagram">+</a>` : (item.video ? `<a href="${item.video}" target="_blank" rel="noopener" aria-label="Collaboration video">↗</a>` : '<span class="card-arrow">+</span>');
+  const avatar = item.photo ? `<img class="collab-avatar" src="${item.photo}" alt="" loading="lazy">` : `<span class="collab-avatar">${initials || '✳'}</span>`;
+  card.innerHTML = `${avatar}<div><b>${item.name}</b><small>${item.role}</small></div>${link}`;
   collabGrid.appendChild(card);
 });
 
